@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIKAMAJUJAYA MOTOR Sdn Bhd - Expert Automobile Workshop</title>
+    <meta name="description"
+        content="Professional automobile repair and maintenance services in Jawa Barat. Certified technicians, quality guarantees.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f8fafc;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('https://images.unsplash.com/photo-1543465077-db45d34b88a5?auto=format&fit=crop&w=1920&h=600') no-repeat center center/cover;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-detail {
+            transition: all 0.5s ease;
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+        }
+
+        .service-detail.active {
+            max-height: 1500px;
+            opacity: 1;
+        }
+
+        .card {
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            position: relative;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            background: #f59e0b;
+        }
+
+        .contact-card {
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: scale(1.05);
+        }
+
+        .floating-label {
+            position: relative;
+            padding-top: 20px;
+        }
+
+        .floating-label input,
+        .floating-label textarea,
+        .floating-label select {
+            border: none;
+            border-bottom: 2px solid #cbd5e1;
+            background: transparent;
+            border-radius: 0;
+            width: 100%;
+            padding: 12px 4px;
+        }
+
+        .floating-label input:focus,
+        .floating-label textarea:focus,
+        .floating-label select:focus {
+            outline: none;
+            border-color: #f59e0b;
+        }
+
+        .floating-label label {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            color: #94a3b8;
+        }
+
+        .floating-label input:focus~label,
+        .floating-label input:valid~label,
+        .floating-label textarea:focus~label,
+        .floating-label textarea:valid~label,
+        .floating-label select:focus~label,
+        .floating-label select:valid~label {
+            top: 5px;
+            font-size: 0.75rem;
+            color: #f59e0b;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #f59e0b, #eab308);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(to right, #d97706, #ca8a04);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Navigation -->
+    <header class="bg-gradient-to-r from-yellow-600 to-black sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="bg-yellow-500 p-2 rounded-full mr-3">
+                        <i class="fa-solid fa-wrench text-2xl text-black"></i>
+                    </div>
+                    <h1 class="text-white text-xl md:text-2xl font-bold">NIKAMAJUJAYA MOTOR <span
+                            class="text-yellow-300">SDN BHD</span></h1>
+                </div>
+
+                <nav>
+                    <ul class="hidden md:flex space-x-8">
+                        <li><a href="#" class="text-white hover:text-yellow-300 transition">Home</a></li>
+                        <li><a href="#services" class="text-white hover:text-yellow-300 transition">Services</a></li>
+                        <li><a href="#contact" class="text-white hover:text-yellow-300 transition">Contact</a></li>
+                    </ul>
+
+                    <div class="md:hidden">
+                        <button id="mobile-menu-btn" class="text-white" aria-expanded="false"
+                            aria-controls="mobile-menu">
+                            <i class="fa-solid fa-bars text-2xl"></i>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu"
+                class="hidden py-4 px-4 bg-black rounded-md shadow-xl absolute top-full left-0 right-0">
+                <ul class="flex flex-col space-y-4">
+                    <li><a href="#" class="text-white hover:text-yellow-300 transition">Home</a></li>
+                    <li><a href="#services" class="text-white hover:text-yellow-300 transition">Services</a></li>
+                    <li><a href="#contact" class="text-white hover:text-yellow-300 transition">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero text-white text-center py-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-4xl md:text-6xl font-bold mb-4">Expert Automobile <span class="text-yellow-300">Repair &
+                        Maintenance</span></h2>
+                <p class="text-xl mb-8">Your trusted partner for all vehicle needs since 2005</p>
+
+                <div class="bg-gradient-to-r from-yellow-600 to-black/80 rounded-lg p-6 inline-block shadow-xl">
+                    <h3 class="text-2xl font-bold mb-3">
+                        <i class="fa-solid fa-headset mr-2"></i> Free Consultation on Insurance Claims & Repair!
+                    </h3>
+                    <p class="mb-4">Get expert advice on your vehicle at no cost</p>
+                    <a href="#contact"
+                        class="btn-primary inline-block text-black px-6 py-3 rounded-full font-semibold">Schedule
+                        Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our <span
+                        class="text-yellow-600">Automotive Services</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Comprehensive solutions for all vehicle makes and models</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div
+                    class="service-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 hover:border-yellow-300 transition-all">
+                    <div class="p-6 flex items-start">
+                        <div class="bg-yellow-100 p-4 rounded-full mr-4">
+                            <i class="fa-solid fa-oil-can text-yellow-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Specialized in accident claim repair
+                            </h3>
+                            <p class="text-gray-600 mb-4">We manage the entire insurance claim and repair process — from
+                                damage assessment to restoring your vehicle to its original condition.
+                            </p>
+                            <button class="service-toggle text-yellow-600 font-medium flex items-center">
+                                Details <i class="fa-solid fa-chevron-down ml-2 text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="service-detail px-6 pb-6">
+                        <div class="pt-4 border-t border-gray-100">
+                            <h4 class="font-medium text-yellow-700 mb-2">Service Details</h4>
+                            <p class="text-gray-700 mb-4">At our workshop, we specialize in accident claim repairs,
+                                offering end-to-end support. We assess the damage, prepare detailed estimates, work
+                                directly with your insurance company, and carry out professional body and paint
+                                restoration using genuine parts. Our goal is to make the repair process smooth,
+                                stress-free, and efficient, so you can get back on the road safely and quickly.</p>
+
+                            <div class="grid grid-cols-2 gap-3 mb-4">
+                                <div class="bg-gray-100 p-3 rounded-lg">
+                                    <h5 class="text-gray-700 text-sm">Before</h5>
+                                    <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16"></div>
+                                </div>
+                                <div class="bg-gray-100 p-3 rounded-lg">
+                                    <h5 class="text-gray-700 text-sm">After</h5>
+                                    <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center mt-4">
+                                <a href="#contact" class="text-yellow-600 hover:text-yellow-800 flex items-center">
+                                    Book Now <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div
+                    class="service-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 hover:border-yellow-300 transition-all">
+                    <div class="p-6 flex items-start">
+                        <div class="bg-yellow-100 p-4 rounded-full mr-4">
+                            <i class="fa-solid fa-tachometer-alt text-yellow-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Windshield claim repair</h3>
+                            <p class="text-gray-600 mb-4">We replace cracked or broken windshields and handle the full
+                                insurance claim process for you.</p>
+                            <button class="service-toggle text-yellow-600 font-medium flex items-center">
+                                Details <i class="fa-solid fa-chevron-down ml-2 text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="service-detail px-6 pb-6">
+                        <div class="pt-4 border-t border-gray-100">
+                            <h4 class="font-medium text-yellow-700 mb-2">Service Details</h4>
+                            <p class="text-gray-700 mb-4">We offer expert windshield repair and replacement services
+                                covered under insurance claims. Our team inspects the damage, prepares the necessary
+                                documents, and works with your insurance provider to ensure a smooth claim process. With
+                                high-quality glass and precise fitting, we restore your visibility and safety without
+                                the hassle.</p>
+
+                            <div class="grid grid-cols-2 gap-3 mb-4">
+                                <div class="bg-gray-100 p-3 rounded-lg">
+                                    <h5 class="text-gray-700 text-sm">Before</h5>
+                                    <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16"></div>
+                                </div>
+                                <div class="bg-gray-100 p-3 rounded-lg">
+                                    <h5 class="text-gray-700 text-sm">After</h5>
+                                    <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center mt-4">
+                                <a href="#contact" class="text-yellow-600 hover:text-yellow-800 flex items-center">
+                                    Book Now <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3 --->
+                <div
+                    class="service-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 hover:border-yellow-300 transition-all">
+                    <div class="p-6 flex items-start">
+                        <div class="bg-yellow-100 p-4 rounded-full mr-4">
+                            <i class="fa-solid fa-car-battery text-yellow-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">24/7 breakdown assistance service</h3>
+                            <p class="text-gray-600 mb-4">Round-the-clock roadside help for flat tires, battery issues,
+                                towing, and emergencies — anytime, anywhere.</p>
+                            <button class="service-toggle text-yellow-600 font-medium flex items-center">
+                                Details <i class="fa-solid fa-chevron-down ml-2 text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="service-detail px-6 pb-6">
+                        <div class="pt-4 border-t border-gray-100">
+                            <h4 class="font-medium text-yellow-700 mb-2">24/7 breakdown assistance service</h4>
+                            <p class="text-gray-700 mb-4">Our 24/7 breakdown assistance service ensures you're never
+                                stranded. Whether it's a flat tire, battery failure, or mechanical issue, our rapid
+                                response team is just a call away. We provide towing, minor on-site repairs,
+                                jump-starts, and more — anytime, day or night — so you’re always covered when you need
+                                help the most.
+                            </p>
+
+                            <div class="grid grid-cols-2 gap-3 mb-4">
+                                <div class="bg-gray-100 p-3 rounded-lg">
+                                    <h5 class="text-gray-700 text-sm">Before</h5>
+                                    <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16"></div>
+                                </div>
+                                <div class="bg-gray-100 p-3 rounded-lg">
+                                    <h5 class="text-gray-700 text-sm">After</h5>
+                                    <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center mt-4">
+                                <a href="#contact" class="text-yellow-600 hover:text-yellow-800 flex items-center">
+                                    Book Now <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Services - Show in 2nd row -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+                <div class="card bg-gradient-to-r from-yellow-500 to-yellow-700 rounded-lg p-6 text-black h-64">
+                    <div class="card-inner relative">
+                        <div class="card-front flex flex-col justify-center items-center">
+                            <div class="bg-black/20 p-4 rounded-full mb-4">
+                                <i class="fa-solid fa-tire text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold">Tire Services</h3>
+                        </div>
+                        <div class="card-back">
+                            <p>Rotation, replacement, alignment and balancing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card bg-gradient-to-r from-yellow-500 to-yellow-700 rounded-lg p-6 text-black h-64">
+                    <div class="card-inner relative">
+                        <div class="card-front flex flex-col justify-center items-center">
+                            <div class="bg-black/20 p-4 rounded-full mb-4">
+                                <i class="fa-solid fa-fan text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold">AC Repair</h3>
+                        </div>
+                        <div class="card-back">
+                            <p>Cooling system diagnosis and repair</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card bg-gradient-to-r from-yellow-500 to-yellow-700 rounded-lg p-6 text-black h-64">
+                    <div class="card-inner relative">
+                        <div class="card-front flex flex-col justify-center items-center">
+                            <div class="bg-black/20 p-4 rounded-full mb-4">
+                                <i class="fa-solid fa-car text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold">Suspension</h3>
+                        </div>
+                        <div class="card-back">
+                            <p>Shocks, struts, and suspension repair</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card bg-gradient-to-r from-yellow-500 to-yellow-700 rounded-lg p-6 text-black h-64">
+                    <div class="card-inner relative">
+                        <div class="card-front flex flex-col justify-center items-center">
+                            <div class="bg-black/20 p-4 rounded-full mb-4">
+                                <i class="fa-solid fa-plug text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold">Electrical</h3>
+                        </div>
+                        <div class="card-back">
+                            <p>Diagnostic and wiring repair</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card bg-gradient-to-r from-yellow-500 to-yellow-700 rounded-lg p-6 text-black h-64">
+                    <div class="card-inner relative">
+                        <div class="card-front flex flex-col justify-center items-center">
+                            <div class="bg-black/20 p-4 rounded-full mb-4">
+                                <i class="fa-solid fa-plug text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold">Vehicle Inspection & Preventive Maintenance</h3>
+                        </div>
+                        <div class="card-back">
+                            <p>Diagnostic and claim repair</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card bg-gradient-to-r from-yellow-500 to-yellow-700 rounded-lg p-6 text-black h-64">
+                    <div class="card-inner relative">
+                        <div class="card-front flex flex-col justify-center items-center">
+                            <div class="bg-black/20 p-4 rounded-full mb-4">
+                                <i class="fa-solid fa-plug text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold">Spray Painting</h3>
+                        </div>
+                        <div class="card-back">
+                            <p>Diagnostic and claim repair</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card bg-gradient-to-r from-yellow-500 to-yellow-700 rounded-lg p-6 text-black h-64">
+                    <div class="card-inner relative">
+                        <div class="card-front flex flex-col justify-center items-center">
+                            <div class="bg-black/20 p-4 rounded-full mb-4">
+                                <i class="fa-solid fa-plug text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold">Engine Diagnostics & Repair</h3>
+                        </div>
+                        <div class="card-back">
+                            <p>Diagnostic and claim repair</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card bg-gradient-to-r from-yellow-500 to-yellow-700 rounded-lg p-6 text-black h-64">
+                    <div class="card-inner relative">
+                        <div class="card-front flex flex-col justify-center items-center">
+                            <div class="bg-black/20 p-4 rounded-full mb-4">
+                                <i class="fa-solid fa-plug text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold">Oil Change & Filter Replacement</h3>
+                        </div>
+                        <div class="card-back">
+                            <p>Diagnostic and claim repair</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-16 bg-yellow-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Why Choose <span
+                        class="text-yellow-600">NIKAMAJUJAYA MOTOR SDN BHD?</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Your vehicle deserves the best care from our certified
+                    technicians</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-md text-center">
+                    <div class="text-yellow-600 text-4xl mb-4">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Well Trained and Seasonal Experts</h3>
+                    <p class="text-gray-600">Our technicians are well trained and experienced with on field
+                        technological expertise in all vehicle
+                        systems</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-md text-center">
+                    <div class="text-yellow-600 text-4xl mb-4">
+                        <i class="fa-solid fa-tools"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Modern Equipment</h3>
+                    <p class="text-gray-600">State-of-the-art diagnostic tools and repair equipment for precise service
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-md text-center">
+                    <div class="text-yellow-600 text-4xl mb-4">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Quality Guarantee</h3>
+                    <p class="text-gray-600">12-month/24,000 km warranty on parts and labor for your peace of mind</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Contact <span
+                        class="text-yellow-600">Us</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Reach out for appointments, inquiries, or free consultation
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <!-- Contact Card 1 -->
+                    <div class="contact-card bg-gray-50 rounded-lg p-6 shadow-md flex items-start">
+                        <div class="bg-yellow-600 text-black p-3 rounded-lg mr-4">
+                            <i class="fa-solid fa-phone text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-1">Phone Support</h3>
+                            <p class="text-gray-600 mb-3">Call us for immediate assistance</p>
+                            <a href="tel:+60129486418"
+                                class="text-yellow-600 text-lg font-medium hover:text-yellow-800">
+                                +60 12 948 6418
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Contact Card 2 -->
+                    <div class="contact-card bg-gray-50 rounded-lg p-6 shadow-md flex items-start">
+                        <div class="bg-yellow-600 text-black p-3 rounded-lg mr-4">
+                            <i class="fa-solid fa-envelope text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-1">Email Us</h3>
+                            <p class="text-gray-600 mb-3">Send your inquiries directly to our team</p>
+                            <a href="https://mail.google.com/mail/?view=cm&to=nikamajujaya2005@gmail.com"
+                                target="_blank" class="text-yellow-600 text-lg font-medium hover:text-yellow-800">
+                                nikamajujaya2005@gmail.com
+                            </a>
+                        </div>
+                    </div>
+
+
+                    <!-- Contact Card 3 -->
+                    <div class="contact-card bg-gray-50 rounded-lg p-6 shadow-md flex items-start">
+                        <div class="bg-yellow-600 text-black p-3 rounded-lg mr-4">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-1">WhatsApp Chat</h3>
+                            <p class="text-gray-600 mb-3">Message us directly via WhatsApp</p>
+                            <a href="https://wa.me/60129486418" target="_blank"
+                                class="btn-primary inline-block text-black px-6 py-2 rounded-full font-medium">
+                                <i class="fa-brands fa-whatsapp mr-2"></i> Chat Now
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Our Workshop Location</h3>
+                        <div class="bg-gray-100 p-6 rounded-lg shadow-inner">
+                            <div class="flex mb-4">
+                                <i class="fa-solid fa-map-marker-alt text-yellow-600 text-xl mr-3 mt-1"></i>
+                                <div>
+                                    <p class="font-medium">Nikamaju Jaya Motor Sdn. Bhd.</p>
+                                    <p class="text-gray-700">Lot 46221, Batu 10, Jln Sungai Tua,</p>
+                                    <p class="text-gray-600">68100 Batu Caves, Selangor</p>
+                                    <a href="https://www.google.com/maps/place/Nikamaju+Jaya+Motor+Sdn.+Bhd.,+Lot+46221,+Batu+10,+Jalan+Sungai+Tua,+68100+Batu+Caves,+Selangor"
+                                        target="_blank" class="text-blue-600 hover:underline text-sm mt-1 block">
+                                        View on Google Maps
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="rounded-lg overflow-hidden">
+                                <iframe
+                                    src="https://www.google.com/maps?q=Nikamaju+Jaya+Motor+Sdn.+Bhd.,+Lot+46221,+Batu+10,+Jalan+Sungai+Tua,+68100+Batu+Caves,+Selangor&output=embed"
+                                    width="100%" height="300" frameborder="0" style="border:0;" allowfullscreen=""
+                                    aria-hidden="false" tabindex="0" class="w-full h-64 rounded-lg">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+                <!-- Contact Form -->
+                <div>
+                    <div class="bg-gray-50 rounded-xl p-8 shadow-md">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Send Us a Message</h3>
+                        <form onsubmit="sendToWhatsApp(event)">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div class="floating-label">
+                                    <input type="text" id="name" class="w-full py-3 px-4 border-0" required>
+                                    <label for="name">Full Name</label>
+                                </div>
+                                <div class="floating-label">
+                                    <input type="email" id="email" class="w-full py-3 px-4 border-0" required>
+                                    <label for="email">Email Address</label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div class="floating-label">
+                                    <input type="tel" id="phone" class="w-full py-3 px-4 border-0" required>
+                                    <label for="phone">Phone Number</label>
+                                </div>
+                                <div class="floating-label">
+                                    <select id="service" class="w-full py-3 px-4 border-0 bg-transparent" required>
+                                        <option value="" selected disabled></option>
+                                        <option value="Engine Oil Change">Engine Oil Change</option>
+                                        <option value="Brake System Repair">Brake System Repair</option>
+                                        <option value="Battery Replacement">Battery Replacement</option>
+                                        <option value="Tire Services">Tire Services</option>
+                                        <option value="AC Repair">AC Repair</option>
+                                        <option value="Suspension">Suspension</option>
+                                        <option value="Electrical">Electrical</option>
+                                        <option value="Vehicle Body Repair">Vehicle Body Repair</option>
+                                        <option value="Vehicle Spray Painting">Vehicle Spray Painting</option>
+                                    </select>
+                                    <label for="service">Select Service</label>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <div class="floating-label">
+                                    <textarea id="message" rows="4" class="w-full py-3 px-4 border-0"
+                                        required></textarea>
+                                    <label for="message">Your Message</label>
+                                </div>
+                            </div>
+
+                            <button type="submit"
+                                class="btn-primary w-full text-black px-6 py-3 rounded-full font-semibold mt-6">
+                                Send Message <i class="fa-solid fa-paper-plane ml-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <script>
+                    function sendToWhatsApp(event) {
+                        event.preventDefault();
+
+                        const name = document.getElementById("name").value;
+                        const email = document.getElementById("email").value;
+                        const phone = document.getElementById("phone").value;
+                        const service = document.getElementById("service").value;
+                        const message = document.getElementById("message").value;
+
+                        const fullMessage = `Hi, I'm ${name}%0AMy email: ${email}%0APhone: ${phone}%0AService: ${service}%0AMessage: ${message}`;
+                        const whatsappURL = `https://wa.me/60129486418?text=${fullMessage}`;
+
+                        window.open(whatsappURL, "_blank");
+                    }
+                </script>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center">
+                        <div class="bg-yellow-500 p-2 rounded-full mr-3">
+                            <i class="fa-solid fa-wrench text-2xl text-black"></i>
+                        </div>
+                        <h2 class="text-xl font-bold">NIKAMAJUJAYA <span class="text-yellow-300">MOTOR</span></h2>
+                    </div>
+                    <p class="text-yellow-200 mt-2">Expert Automobile Workshop Since 2005</p>
+                </div>
+
+                <div class="flex space-x-6">
+                    <a href="#" class="text-white hover:text-yellow-300 transition">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-yellow-300 transition">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-yellow-300 transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-6 text-center text-yellow-300">
+                <p>&copy; 2025 NIKAMAJUJAYA MOTOR Sdn Bhd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+            const menu = document.getElementById('mobile-menu');
+            const isExpanded = this.getAttribute('aria-expanded') === 'true';
+            this.setAttribute('aria-expanded', !isExpanded);
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+                document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Service card toggle
+        document.querySelectorAll('.service-toggle').forEach(button => {
+            button.addEventListener('click', function () {
+                const detail = this.closest('.service-card').querySelector('.service-detail');
+                detail.classList.toggle('active');
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-up');
+            });
+        });
+
+        // Smooth scrolling for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
